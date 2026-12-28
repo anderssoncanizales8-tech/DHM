@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mensaje 💌</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 20px;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #ffd6e5, #ffabc8, #f9d4e5);
+}
+
+h2 {
+    color: #a52d59;
+    margin-bottom: 65px;
+    text-align: center;
+    font-size: clamp(20px, 5vw, 28px);
+}
+
+/* SOBRE */
+
+.envelope-container {
+    position: relative;
+    width: min(320px, 82vw);
+    height: min(220px, 56vw);
+    cursor: pointer;
+    perspective: 1000px;
+    flex-shrink: 0;
+}
+
+.envelope {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #e94d7b;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px #a52d5950;
+}
+
+.front {
+    position: absolute;
+    inset: 0;
+    background: #f17b9e;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+}
+
+.flap {
+    position: absolute;
+    inset: 0;
+    background: #fa9ab5;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 5;
+}
+
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    left: 5%;
+    bottom: 5px;
+    background: #fffaf5;
+    border-radius: 10px;
+    padding: clamp(12px, 4vw, 20px);
+    text-align: center;
+    color: #a52d59;
+    z-index: 2;
+    transition: transform 1s ease, height 1s;
+    overflow-y: auto;
+}
+
+.letter h3 {
+    margin-bottom: 15px;
+    font-size: clamp(17px, 4.5vw, 23px);
+}
+
+.letter p {
+    font-size: clamp(12px, 3.5vw, 15px);
+    line-height: 1.7;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+}
+
+.heart {
+    position: absolute;
+    z-index: 6;
+    top: 32%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: clamp(35px, 10vw, 48px);
+    animation: latir 1s infinite;
+    transition: opacity .3s;
+}
+
+.envelope-container.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-container.open .letter {
+    transform: translateY(-75%);
+    height: 120%;
+    z-index: 4;
+}
+
+.envelope-container.open .heart {
+    opacity: 0;
+}
+
+
+
+.instruction {
+    color: #a52d59;
+    margin-top: 75px;
+    font-size: clamp(13px, 3.5vw, 16px);
+    text-align: center;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: #d83f70;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+    max-width: 90%;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: #b82d5b;
+}
+
+
+.flower {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    animation: flotar 9s ease-in forwards;
+    user-select: none;
+    filter: saturate(0.75);
+}
+
+@keyframes flotar {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.45;
+    }
+
+    75% {
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: translateY(-110vh) translateX(25px) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+
+@media (min-width: 600px) {
+    .envelope-container {
+        width: 320px;
+        height: 220px;
+    }
+
+    .envelope-container.open .letter {
+        transform: translateY(-75%);
+        height: 120%;
+    }
+}
+
+
+@media (max-width: 380px) {
+    h2 {
+        margin-bottom: 55px;
+    }
+
+    .instruction {
+        margin-top: 65px;
+    }
+
+    button {
+        padding: 11px 20px;
+        font-size: 14px;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Algo especial para DANII 💗</h2>
+
+<div class="envelope-container" id="sobre"
+     onclick="toggleSobre()">
+
+    <div class="envelope"></div>
+
+    <div class="letter">
+        <h3>Para mi ser de luz que ilumina mi vida ❤️</h3>
+        <p id="mensaje"></p>
+    </div>
+
+    <div class="flap"></div>
+    <div class="front"></div>
+    <div class="heart">♥</div>
+
+</div>
+
+<p class="instruction" id="instruccion">
+    Toca el sobre 💌
+</p>
+
+<button id="boton" onclick="toggleSobre()">
+    Abrir 💗
+</button>
+
+<script>
+
+const texto = `Quiero que sepa que es una persona
+muy bonita y especial para mí.
+
+Se que por mi forma de ser no le he demostrado mi cariño,
+Se que ya se cansó de mis actitudes, pero no es que no quiera salir con usted,
+es evidente que es la primera vez que quiero conquistar a alguién JAJAJA
+
+Espero tener otra oportunidad para salir, se que debo cambiar mis actitudes.
+
+De igual manera me disculpo por si algún día la hice sentir mal o la ofendi, de verdad
+no es mi intención,
+
+Siempre con cuidado.
+Con mucho cariño... ❤️
+
+       A.CANIZALES`;
+
+let abierto = false;
+let intervalo;
+
+function toggleSobre() {
+
+    const sobre = document.getElementById("sobre");
+    const instruccion = document.getElementById("instruccion");
+    const boton = document.getElementById("boton");
+    const mensaje = document.getElementById("mensaje");
+
+    abierto = !abierto;
+    sobre.classList.toggle("open", abierto);
+
+    if (abierto) {
+
+        instruccion.textContent =
+            "Una pequeño mensaje ❤️";
+
+
+        boton.textContent = "Cerrar 💌";
+
+        mensaje.textContent = "";
+
+        let i = 0;
+
+        clearInterval(intervalo);
+
+        intervalo = setInterval(() => {
+
+            mensaje.textContent += texto.charAt(i);
+            i++;
+
+            if (i >= texto.length) {
+                clearInterval(intervalo);
+            }
+
+        }, 45);
+
+        lluviaFlores();
+
+    } else {
+
+        instruccion.textContent =
+            "Toca el sobre 💌";
+
+        boton.textContent = "Abrir 💗";
+
+        clearInterval(intervalo);
+    }
+}
+
+function lluviaFlores() {
+
+    const flores = ["🌸", "🌷", "🌼", "🌺"];
+
+    for (let i = 0; i < 12; i++) {
+
+        setTimeout(() => {
+
+            const flor = document.createElement("div");
+
+            flor.className = "flower";
+
+            flor.textContent =
+                flores[Math.floor(Math.random() * flores.length)];
+
+            flor.style.left = Math.random() * 100 + "vw";
+
+            flor.style.fontSize =
+                (13 + Math.random() * 9) + "px";
+
+            flor.style.animationDuration =
+                (8 + Math.random() * 5) + "s";
+
+            document.body.appendChild(flor);
+
+            setTimeout(() => flor.remove(), 14000);
+
+        }, i * 450);
+    }
+}
+
+</script>
+
+</body>
+</html>
